@@ -1,0 +1,25 @@
+{% extends "base_app.html" %}
+{% block title %}Reports{% endblock %}
+{% block page_heading %}Reports{% endblock %}
+{% block page_hint %}One-page KPI snapshot for exports or reviews{% endblock %}
+{% block topbar_actions %}
+<div class="dash-chip glass">Snapshot</div>
+{% endblock %}
+{% block content %}
+<div class="summary-page">
+    <article class="dash-card glass" style="min-height: auto;">
+        <div class="dash-card-head"><h3>Executive summary</h3><span class="dash-pill">{{ data.generated_at|default('—') }}</span></div>
+        <ul class="summary-list">
+            <li><strong>Total feedback:</strong> {{ data.kpis.total|default(0) }}</li>
+            <li><strong>Positive:</strong> {{ data.kpis.positive.count|default(0) }} ({{ data.kpis.positive.pct|default(0) }}%)</li>
+            <li><strong>Neutral:</strong> {{ data.kpis.neutral.count|default(0) }} ({{ data.kpis.neutral.pct|default(0) }}%)</li>
+            <li><strong>Negative:</strong> {{ data.kpis.negative.count|default(0) }} ({{ data.kpis.negative.pct|default(0) }}%)</li>
+            <li><strong>Average rating:</strong> {{ data.kpis.avg_rating|default(0) }} / 5</li>
+            <li><strong>CSAT index:</strong> {{ data.kpis.csat|default(0) }}%</li>
+            <li><strong>Avg response time:</strong> {{ data.insights.avg_response_hours|default(0) }} hours</li>
+            <li><strong>Complaints registered (yes):</strong> {{ data.insights.complaints_yes|default(0) }}</li>
+            <li><strong>Issues unresolved:</strong> {{ data.insights.issues_unresolved|default(0) }}</li>
+        </ul>
+    </article>
+</div>
+{% endblock %}

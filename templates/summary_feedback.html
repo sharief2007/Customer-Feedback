@@ -1,0 +1,48 @@
+{% extends "base_app.html" %}
+{% block title %}Feedback{% endblock %}
+{% block page_heading %}Feedback{% endblock %}
+{% block page_hint %}Volume and channel summary from dataset.csv{% endblock %}
+{% block topbar_actions %}
+<div class="dash-chip glass">Summarized view</div>
+{% endblock %}
+{% block content %}
+<div class="summary-page">
+    <div class="summary-grid">
+        <article class="dash-kpi glass">
+            <div class="dash-kpi-head"><span>Total reviews</span><span class="dash-kpi-icon">💬</span></div>
+            <div class="dash-kpi-value">{{ data.kpis.total|default(0) }}</div>
+            <div class="dash-kpi-sub">Rows in dataset</div>
+        </article>
+        <article class="dash-kpi glass">
+            <div class="dash-kpi-head"><span>Avg response time</span><span class="dash-kpi-icon">⏱</span></div>
+            <div class="dash-kpi-value">{{ data.insights.avg_response_hours|default(0) }}h</div>
+            <div class="dash-kpi-sub">Mean hours to respond</div>
+        </article>
+        <article class="dash-kpi glass">
+            <div class="dash-kpi-head"><span>Unique platforms</span><span class="dash-kpi-icon">📱</span></div>
+            <div class="dash-kpi-value">{{ data.insights.unique_platforms|default(0) }}</div>
+            <div class="dash-kpi-sub">Distinct platforms in data</div>
+        </article>
+    </div>
+
+    <article class="dash-card glass" style="min-height: auto;">
+        <div class="dash-card-head"><h3>Feedback by platform (top 10)</h3></div>
+        <p class="summary-note">Where customers left reviews in your dataset.</p>
+        <table class="summary-table">
+            <thead><tr><th>Platform</th><th>Count</th><th>Share</th></tr></thead>
+            <tbody>
+            {% set total = data.kpis.total|default(0) %}
+            {% for row in data.insights.platforms_top10|default([]) %}
+            <tr>
+                <td>{{ row.name }}</td>
+                <td>{{ row.count }}</td>
+                <td>{% if total > 0 %}{{ "%.1f"|format(100.0 * row.count / total) }}%{% else %}—{% endif %}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3">No platform data.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </article>
+</div>
+{% endblock %}

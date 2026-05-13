@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Customer Feedback Analytics</title>
+    <meta name="description" content="Secure login for the Customer Feedback Analytics Dashboard.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-body">
+    <div class="background-orb orb-one"></div>
+    <div class="background-orb orb-two"></div>
+    <div class="background-orb orb-three"></div>
+    <main class="login-page container">
+        <section class="login-illustration glass reveal">
+            <p class="section-tag">Secure Access</p>
+            <h1>Welcome Back to FeedbackIQ</h1>
+            <p>Analyze customer sentiment, monitor KPI trends, and unlock AI-driven feedback predictions in one premium dashboard.</p>
+            <div class="login-mini-cards">
+                <article class="mini-card"><h4>Live Satisfaction</h4><span>91/100</span></article>
+                <article class="mini-card"><h4>Active Alerts</h4><span>07</span></article>
+                <article class="mini-card"><h4>Weekly Reviews</h4><span>12.4K</span></article>
+            </div>
+            <a class="btn-primary" href="{{ url_for('index') }}">Back to Home</a>
+        </section>
+
+        <section class="login-card glass reveal">
+            <h2>Login</h2>
+            <p class="login-subtitle">Sign in to continue your analytics workflow.</p>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    {% if category == "error" %}
+                    <p class="login-error" role="alert">{{ message }}</p>
+                    {% endif %}
+                {% endfor %}
+            {% endwith %}
+            <form class="login-form" action="{{ url_for('login') }}" method="post">
+                <!-- Username (masked to match the password bar style) -->
+                <label for="username">Username</label>
+                <input id="username" name="username" type="password" autocomplete="username" placeholder="Enter username" required>
+
+                <!-- Password field -->
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+
+                <div class="login-meta">
+                    <label class="remember-box">
+                        <input type="checkbox" name="remember">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-primary login-btn">Login</button>
+            </form>
+
+            <div class="social-login">
+                <p>or continue with</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Google">G</a>
+                    <a href="#" aria-label="LinkedIn">in</a>
+                    <a href="#" aria-label="GitHub">gh</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

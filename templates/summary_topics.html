@@ -1,0 +1,31 @@
+{% extends "base_app.html" %}
+{% block title %}Topics{% endblock %}
+{% block page_heading %}Topics{% endblock %}
+{% block page_hint %}Product categories ranked by mention volume{% endblock %}
+{% block topbar_actions %}
+<div class="dash-chip glass">Summarized view</div>
+{% endblock %}
+{% block content %}
+<div class="summary-page">
+    <article class="dash-card glass" style="min-height: auto;">
+        <div class="dash-card-head"><h3>Top topics (product category)</h3></div>
+        <p class="summary-note">Derived from the <strong>product_category</strong> column.</p>
+        <table class="summary-table">
+            <thead><tr><th>Rank</th><th>Topic</th><th>Mentions</th><th>Share</th></tr></thead>
+            <tbody>
+            {% set total = data.kpis.total|default(0) %}
+            {% for row in data.insights.topics_top10|default([]) %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ row.name }}</td>
+                <td>{{ row.count }}</td>
+                <td>{% if total > 0 %}{{ "%.1f"|format(100.0 * row.count / total) }}%{% else %}—{% endif %}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4">No topic data.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </article>
+</div>
+{% endblock %}

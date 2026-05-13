@@ -1,0 +1,26 @@
+{# Shared sidebar for authenticated app pages. Set active_page: dashboard | feedback | sentiment | topics | customers | reports | alerts | settings #}
+<aside class="dash-sidebar" id="dashSidebar">
+    <div class="dash-brand">
+        <div class="dash-logo">F</div>
+        <div>
+            <div class="dash-title">Feedback</div>
+            <div class="dash-subtitle">Analytics</div>
+        </div>
+    </div>
+
+    <nav class="dash-nav">
+        <a class="dash-link{% if active_page == 'dashboard' %} active{% endif %}" href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a class="dash-link{% if active_page == 'feedback' %} active{% endif %}" href="{{ url_for('page_feedback') }}">Feedback</a>
+        <a class="dash-link{% if active_page == 'sentiment' %} active{% endif %}" href="{{ url_for('page_sentiment') }}">Sentiment</a>
+        <a class="dash-link{% if active_page == 'topics' %} active{% endif %}" href="{{ url_for('page_topics') }}">Topics</a>
+        <a class="dash-link{% if active_page == 'customers' %} active{% endif %}" href="{{ url_for('page_customers') }}">Customers</a>
+        <a class="dash-link{% if active_page == 'reports' %} active{% endif %}" href="{{ url_for('page_reports') }}">Reports</a>
+        <a class="dash-link{% if active_page == 'alerts' %} active{% endif %}" href="{{ url_for('page_alerts') }}">Alerts</a>
+        <a class="dash-link{% if active_page == 'settings' %} active{% endif %}" href="{{ url_for('page_settings') }}">Settings</a>
+    </nav>
+
+    <div class="dash-sidebar-footer">
+        <span class="dash-user">Signed in: {{ username|title }}</span>
+        <a class="dash-logout" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</aside>

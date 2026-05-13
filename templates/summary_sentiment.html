@@ -1,0 +1,46 @@
+{% extends "base_app.html" %}
+{% block title %}Sentiment{% endblock %}
+{% block page_heading %}Sentiment{% endblock %}
+{% block page_hint %}How customers feel — from labeled sentiment in your dataset{% endblock %}
+{% block topbar_actions %}
+<div class="dash-chip glass">Summarized view</div>
+{% endblock %}
+{% block content %}
+<div class="summary-page">
+    <div class="summary-grid">
+        <article class="dash-kpi glass">
+            <div class="dash-kpi-head"><span>Positive</span><span class="dash-kpi-icon">🙂</span></div>
+            <div class="dash-kpi-value">{{ data.kpis.positive.count|default(0) }}</div>
+            <div class="dash-kpi-sub">{{ data.kpis.positive.pct|default(0) }}% of all feedback</div>
+        </article>
+        <article class="dash-kpi glass">
+            <div class="dash-kpi-head"><span>Neutral</span><span class="dash-kpi-icon">😐</span></div>
+            <div class="dash-kpi-value">{{ data.kpis.neutral.count|default(0) }}</div>
+            <div class="dash-kpi-sub">{{ data.kpis.neutral.pct|default(0) }}% of all feedback</div>
+        </article>
+        <article class="dash-kpi glass">
+            <div class="dash-kpi-head"><span>Negative</span><span class="dash-kpi-icon">🙁</span></div>
+            <div class="dash-kpi-value">{{ data.kpis.negative.count|default(0) }}</div>
+            <div class="dash-kpi-sub">{{ data.kpis.negative.pct|default(0) }}% of all feedback</div>
+        </article>
+        <article class="dash-kpi glass">
+            <div class="dash-kpi-head"><span>Avg rating</span><span class="dash-kpi-icon">★</span></div>
+            <div class="dash-kpi-value">{{ data.kpis.avg_rating|default(0) }}</div>
+            <div class="dash-kpi-sub">Out of 5 • CSAT index {{ data.kpis.csat|default(0) }}%</div>
+        </article>
+    </div>
+
+    <article class="dash-card glass" style="min-height: auto;">
+        <div class="dash-card-head"><h3>At a glance</h3></div>
+        <p class="summary-note">
+            Sentiment labels come directly from the <strong>sentiment</strong> column in <code>dataset.csv</code>.
+            Use the main Dashboard for interactive charts.
+        </p>
+        <ul class="summary-list">
+            <li><strong>Total records:</strong> {{ data.kpis.total|default(0) }}</li>
+            <li><strong>Positive share:</strong> {{ data.kpis.positive.pct|default(0) }}%</li>
+            <li><strong>Negative share:</strong> {{ data.kpis.negative.pct|default(0) }}%</li>
+        </ul>
+    </article>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base_app.html" %}
+{% block title %}Customers{% endblock %}
+{% block page_heading %}Customers{% endblock %}
+{% block page_hint %}Regional and demographic breakdown from your dataset{% endblock %}
+{% block topbar_actions %}
+<div class="dash-chip glass">Summarized view</div>
+{% endblock %}
+{% block content %}
+<div class="summary-page">
+    <div class="summary-grid">
+        <article class="dash-card glass" style="min-height: auto;">
+            <div class="dash-card-head"><h3>By region</h3></div>
+            <table class="summary-table">
+                <thead><tr><th>Region</th><th>Count</th></tr></thead>
+                <tbody>
+                {% for row in data.insights.regions_top|default([]) %}
+                <tr><td>{{ row.name }}</td><td>{{ row.count }}</td></tr>
+                {% else %}
+                <tr><td colspan="2">No data.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </article>
+        <article class="dash-card glass" style="min-height: auto;">
+            <div class="dash-card-head"><h3>By gender</h3></div>
+            <table class="summary-table">
+                <thead><tr><th>Gender</th><th>Count</th></tr></thead>
+                <tbody>
+                {% for row in data.insights.genders|default([]) %}
+                <tr><td>{{ row.name }}</td><td>{{ row.count }}</td></tr>
+                {% else %}
+                <tr><td colspan="2">No data.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </article>
+        <article class="dash-card glass" style="min-height: auto;">
+            <div class="dash-card-head"><h3>By age group</h3></div>
+            <table class="summary-table">
+                <thead><tr><th>Age group</th><th>Count</th></tr></thead>
+                <tbody>
+                {% for row in data.insights.age_groups|default([]) %}
+                <tr><td>{{ row.name }}</td><td>{{ row.count }}</td></tr>
+                {% else %}
+                <tr><td colspan="2">No data.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </article>
+    </div>
+</div>
+{% endblock %}

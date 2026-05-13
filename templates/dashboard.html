@@ -1,0 +1,91 @@
+{% extends "base_app.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+{% block page_hint %}Overview of customer feedback analytics{% endblock %}
+{% block topbar_actions %}
+<div class="dash-chip glass">Dataset: <strong>dataset.csv</strong></div>
+<div class="dash-chip glass" id="generatedAt">Generated: --</div>
+{% endblock %}
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+{% block content %}
+<section class="dash-kpis">
+    <article class="dash-kpi glass">
+        <div class="dash-kpi-head">
+            <span>Total Feedback</span>
+            <span class="dash-kpi-icon">💬</span>
+        </div>
+        <div class="dash-kpi-value" id="kpiTotal">0</div>
+        <div class="dash-kpi-sub">All rows in dataset</div>
+    </article>
+    <article class="dash-kpi glass">
+        <div class="dash-kpi-head">
+            <span>Positive</span>
+            <span class="dash-kpi-icon">🙂</span>
+        </div>
+        <div class="dash-kpi-value" id="kpiPositive">0</div>
+        <div class="dash-kpi-sub" id="kpiPositiveSub">0%</div>
+    </article>
+    <article class="dash-kpi glass">
+        <div class="dash-kpi-head">
+            <span>Neutral</span>
+            <span class="dash-kpi-icon">😐</span>
+        </div>
+        <div class="dash-kpi-value" id="kpiNeutral">0</div>
+        <div class="dash-kpi-sub" id="kpiNeutralSub">0%</div>
+    </article>
+    <article class="dash-kpi glass">
+        <div class="dash-kpi-head">
+            <span>Negative</span>
+            <span class="dash-kpi-icon">🙁</span>
+        </div>
+        <div class="dash-kpi-value" id="kpiNegative">0</div>
+        <div class="dash-kpi-sub" id="kpiNegativeSub">0%</div>
+    </article>
+</section>
+
+<section class="dash-grid">
+    <article class="dash-card glass dash-wide">
+        <div class="dash-card-head">
+            <h3>Feedback Trend</h3>
+            <span class="dash-pill">Trend by dataset order</span>
+        </div>
+        <canvas id="trendChart"></canvas>
+    </article>
+
+    <article class="dash-card glass">
+        <div class="dash-card-head">
+            <h3>Sentiment Distribution</h3>
+        </div>
+        <canvas id="sentimentChart"></canvas>
+    </article>
+
+    <article class="dash-card glass">
+        <div class="dash-card-head">
+            <h3>Feedback by Source</h3>
+        </div>
+        <canvas id="sourceChart"></canvas>
+    </article>
+
+    <article class="dash-card glass">
+        <div class="dash-card-head">
+            <h3>Top Topics</h3>
+        </div>
+        <canvas id="topicsChart"></canvas>
+    </article>
+
+    <article class="dash-card glass dash-wide">
+        <div class="dash-card-head">
+            <h3>Recent Feedback</h3>
+            <span class="dash-pill">Latest rows</span>
+        </div>
+        <div class="dash-recent" id="recentFeedback"></div>
+    </article>
+</section>
+{% endblock %}
+{% block app_scripts %}
+<script>
+    window.DASHBOARD_DATA = {{ dashboard_data_json|safe }};
+</script>
+{% endblock %}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}App{% endblock %} - Customer Feedback Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+    <div class="dash-layout">
+        {% include 'partials/dash_sidebar.html' %}
+
+        <div class="dash-main">
+            <header class="dash-topbar">
+                <button class="dash-menu" id="dashMenu" aria-label="Toggle sidebar">☰</button>
+                <div class="dash-top-title">
+                    <h1 class="dash-h1">{% block page_heading %}Dashboard{% endblock %}</h1>
+                    <p class="dash-hint">{% block page_hint %}{% endblock %}</p>
+                </div>
+                <div class="dash-top-actions">
+                    {% block topbar_actions %}{% endblock %}
+                </div>
+            </header>
+
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    {% block app_scripts %}{% endblock %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

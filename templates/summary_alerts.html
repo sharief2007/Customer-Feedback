@@ -1,0 +1,40 @@
+{% extends "base_app.html" %}
+{% block title %}Alerts{% endblock %}
+{% block page_heading %}Alerts{% endblock %}
+{% block page_hint %}Risk signals from complaints and unresolved issues{% endblock %}
+{% block topbar_actions %}
+<div class="dash-chip glass">Summarized view</div>
+{% endblock %}
+{% block content %}
+<div class="summary-page">
+    <div class="summary-grid">
+        <article class="dash-kpi glass">
+            <div class="dash-kpi-head"><span>Complaints</span><span class="dash-kpi-icon">⚠</span></div>
+            <div class="dash-kpi-value">{{ data.insights.complaints_yes|default(0) }}</div>
+            <div class="dash-kpi-sub">Rows with complaint_registered = yes</div>
+        </article>
+        <article class="dash-kpi glass">
+            <div class="dash-kpi-head"><span>Unresolved</span><span class="dash-kpi-icon">📋</span></div>
+            <div class="dash-kpi-value">{{ data.insights.issues_unresolved|default(0) }}</div>
+            <div class="dash-kpi-sub">Rows with issue_resolved = no</div>
+        </article>
+        <article class="dash-kpi glass">
+            <div class="dash-kpi-head"><span>Negative sentiment</span><span class="dash-kpi-icon">🙁</span></div>
+            <div class="dash-kpi-value">{{ data.kpis.negative.count|default(0) }}</div>
+            <div class="dash-kpi-sub">{{ data.kpis.negative.pct|default(0) }}% of all feedback</div>
+        </article>
+    </div>
+
+    <article class="dash-card glass" style="min-height: auto;">
+        <div class="dash-card-head"><h3>What to watch</h3></div>
+        <p class="summary-note">
+            These counts are computed from your CSV. Pair <strong>negative</strong> sentiment with
+            <strong>complaints</strong> and <strong>unresolved</strong> issues for prioritization.
+        </p>
+        <ul class="summary-list">
+            <li>Review unresolved cases and response times (avg {{ data.insights.avg_response_hours|default(0) }}h).</li>
+            <li>Drill into negative feedback on the Dashboard charts.</li>
+        </ul>
+    </article>
+</div>
+{% endblock %}
